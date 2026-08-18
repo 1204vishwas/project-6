@@ -4,8 +4,22 @@
    scroll reveal, smooth scrolling, contact form validation.
    ============================================================ */
 
+/* ---------- Config ---------- */
+// Change these in one place to update contact details across the site.
+const CONTACT_EMAIL = "vishutripathi1204@gmail.com";
+const GITHUB_URL = "https://github.com/1204vishwas";
+const LINKEDIN_URL = "https://www.linkedin.com/in/vishwas-tripathi-9b2b58358";
+
 /* ---------- Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- Header shadow on scroll ---------- */
+const siteHeader = document.querySelector(".site-header");
+const onScrollHeader = () => {
+  siteHeader.classList.toggle("is-scrolled", window.scrollY > 10);
+};
+onScrollHeader();
+window.addEventListener("scroll", onScrollHeader, { passive: true });
 
 /* ---------- Mobile navigation ---------- */
 const navToggle = document.getElementById("navToggle");
@@ -69,8 +83,8 @@ const projects = [
     description:
       "A responsive Netflix landing page clone built with front-end technologies, recreating the streaming UI, layout, and interactive elements.",
     tags: ["HTML", "CSS", "JavaScript"],
-    demo: "#",
-    code: "#",
+    demo: "https://github.com/1204vishwas",
+    code: "https://github.com/1204vishwas",
   },
   {
     icon: "🏥",
@@ -78,8 +92,8 @@ const projects = [
     description:
       "A healthcare management system to handle patients, doctors, and appointment records, with secure data storage and an organized admin workflow.",
     tags: ["HTML", "CSS", "JavaScript", "Python", "SQL"],
-    demo: "#",
-    code: "#",
+    demo: "https://github.com/1204vishwas",
+    code: "https://github.com/1204vishwas",
   },
   {
     icon: "🌦️",
@@ -87,32 +101,39 @@ const projects = [
     description:
       "A machine learning system that predicts weather using data analysis and ML models, with data processing, visualization, and storage.",
     tags: ["Python", "scikit-learn", "Pandas", "NumPy", "OpenCV", "MongoDB", "Matplotlib"],
-    demo: "#",
-    code: "#",
+    demo: "https://github.com/1204vishwas",
+    code: "https://github.com/1204vishwas",
   },
 ];
 
 const grid = document.getElementById("projectsGrid");
 
+// Render a single link only when it points somewhere real (not a "#" placeholder)
+function projectLink(href, label) {
+  if (!href || href === "#") return "";
+  return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+}
+
 function renderProjects() {
   const html = projects
-    .map(
-      (p) => `
+    .map((p) => {
+      const links = [
+        projectLink(p.code, "Code"),
+        projectLink(p.demo, "Live"),
+      ].join("");
+      return `
       <article class="project-card reveal">
         <div class="project-card__top">
           <span class="project-card__icon" aria-hidden="true">${p.icon}</span>
-          <div class="project-card__links">
-            <a href="${p.code}" target="_blank" rel="noopener">Code</a>
-            <a href="${p.demo}" target="_blank" rel="noopener">Live</a>
-          </div>
+          <div class="project-card__links">${links}</div>
         </div>
         <h3>${p.title}</h3>
         <p>${p.description}</p>
         <div class="project-card__tags">
           ${p.tags.map((t) => `<span>${t}</span>`).join("")}
         </div>
-      </article>`
-    )
+      </article>`;
+    })
     .join("");
   grid.innerHTML = html;
 }
@@ -132,6 +153,28 @@ const io = new IntersectionObserver(
   { threshold: 0.12 }
 );
 revealItems.forEach((el) => io.observe(el));
+
+/* ---------- Scrollspy: highlight the nav link for the section in view ---------- */
+const navLinks = [...document.querySelectorAll(".nav__link")];
+const sections = navLinks
+  .map((link) => document.querySelector(link.getAttribute("href")))
+  .filter(Boolean);
+
+if (sections.length) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = `#${entry.target.id}`;
+        navLinks.forEach((link) =>
+          link.classList.toggle("is-active", link.getAttribute("href") === id)
+        );
+      });
+    },
+    { rootMargin: "-45% 0px -50% 0px" }
+  );
+  sections.forEach((section) => spy.observe(section));
+}
 
 /* ---------- Smooth scroll (progressive enhancement) ---------- */
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
@@ -196,9 +239,28 @@ form.addEventListener("submit", (e) => {
     return;
   }
 
-  // No backend in this static build — simulate a successful send.
-  // To make it live, connect to Formspree, Netlify Forms, or your own API.
-  statusEl.textContent = "Thanks! Your message has been sent. ✅";
+  // Open the visitor's email client with the message pre-filled, addressed
+  // to Vishwas. This works on any static host with no backend required.
+  const name = form.name.value.trim();
+  const email = form.email.value.trim();
+  const message = form.message.value.trim();
+
+  const subject = `Portfolio contact from ${name}`;
+  const body =
+    `Name: ${name}\n` +
+    `Email: ${email}\n\n` +
+    `${message}\n`;
+
+  const mailto =
+    `mailto:${CONTACT_EMAIL}` +
+    `?subject=${encodeURIComponent(subject)}` +
+    `&body=${encodeURIComponent(body)}`;
+
+  window.location.href = mailto;
+
+  statusEl.textContent =
+    "Opening your email app to send the message… If nothing happens, email me directly at " +
+    CONTACT_EMAIL + ".";
   statusEl.classList.add("form-status--ok");
   form.reset();
 });
