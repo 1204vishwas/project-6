@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="Portfolio of Vishwas Tripathi — a web development and data science student at RV University. Projects, skills, and contact information." />
+  <meta name="author" content="Vishwas Tripathi" />
+
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Vishwas Tripathi — Developer Portfolio" />
+  <meta property="og:description" content="Web development & data science student at RV University. Projects, skills, and contact information." />
+  <meta property="og:url" content="https://vishwas-portfolio.vercel.app" />
+
+  <title>Vishwas Tripathi — Developer Portfolio</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="site-header" id="top">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#top" class="nav__brand">&lt;Vishwas /&gt;</a>
+
+      <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__menu" id="navMenu">
+        <li><a href="#home" class="nav__link">Home</a></li>
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#skills" class="nav__link">Skills</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ============ ANIMATED HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+      </div>
+
+      <div class="container hero__inner">
+        <p class="hero__eyebrow reveal">Hi, my name is</p>
+        <h1 class="hero__title reveal">Vishwas Tripathi</h1>
+        <h2 class="hero__subtitle reveal">
+          I build <span class="typed" id="typed" aria-live="polite"></span>
+        </h2>
+        <p class="hero__text reveal">
+          A passionate student at RV University with strong skills in web
+          development and data science. Eager to work on meaningful projects
+          and grow as a tech professional.
+        </p>
+        <div class="hero__actions reveal">
+          <a href="#projects" class="btn btn--primary">View My Work</a>
+          <a href="#contact" class="btn btn--ghost">Get In Touch</a>
+        </div>
+      </div>
+
+      <a href="#about" class="hero__scroll" aria-label="Scroll to about section">
+        <span class="mouse"><span class="wheel"></span></span>
+      </a>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">01.</span> About Me</h2>
+        <div class="about">
+          <div class="about__text reveal">
+            <p>
+              Hello! I'm Vishwas Tripathi, a passionate and motivated student
+              studying at RV University. I have strong skills in web development
+              and data science.
+            </p>
+            <p>
+              I have hands-on experience building real-world projects — from a
+              Netflix Clone using front-end technologies to a Weather
+              Forecasting Prediction System built with machine learning and data
+              analysis tools. I'm eager to use my technical knowledge,
+              problem-solving skills, and creativity on meaningful projects.
+            </p>
+            <p>Here are a few technologies I've been working with:</p>
+            <ul class="about__list">
+              <li>HTML &amp; CSS</li>
+              <li>JavaScript</li>
+              <li>Python</li>
+              <li>SQL</li>
+              <li>NumPy &amp; Pandas</li>
+              <li>Machine Learning</li>
+            </ul>
+          </div>
+          <div class="about__card reveal">
+            <div class="about__avatar" aria-hidden="true">👨‍💻</div>
+            <ul class="about__facts">
+              <li><strong>RVU</strong><span>Student</span></li>
+              <li><strong>2+</strong><span>Real Projects</span></li>
+              <li><strong>100%</strong><span>Commitment</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section section--alt" id="skills">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">02.</span> Skills</h2>
+        <div class="skills">
+          <article class="skill-card reveal">
+            <h3>Web Development</h3>
+            <ul>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>JavaScript</li>
+              <li>Responsive Design</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Data Science</h3>
+            <ul>
+              <li>Python</li>
+              <li>NumPy &amp; Pandas</li>
+              <li>scikit-learn</li>
+              <li>Machine Learning</li>
+            </ul>
+          </article>
+          <article class="skill-card reveal">
+            <h3>Tools &amp; Databases</h3>
+            <ul>
+              <li>SQL &amp; MongoDB</li>
+              <li>Matplotlib</li>
+              <li>OpenCV</li>
+              <li>Git &amp; GitHub</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS SHOWCASE ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2 class="section__title reveal"><span class="section__num">03.</span> Projects</h2>
+        <div class="projects" id="projectsGrid">
+          <!-- Project cards are rendered from js/main.js so they're easy to edit -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section section--alt" id="contact">
+      <div class="container container--narrow">
+        <h2 class="section__title section__title--center reveal">
+          <span class="section__num">04.</span> Get In Touch
+        </h2>
+        <p class="contact__lead reveal">
+          Have a question or want to work together? Drop me a message and I'll
+          get back to you.
+        </p>
+
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required minlength="2" />
+            <small class="field__error" data-error-for="name"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email" required />
+            <small class="field__error" data-error-for="email"></small>
+          </div>
+
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required minlength="10"></textarea>
+            <small class="field__error" data-error-for="message"></small>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <ul class="footer__social" aria-label="Social links">
+        <li><a href="https://github.com/1204vishwas" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/vishwas-tripathi-9b2b58358" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="mailto:vishutripathi1204@gmail.com">Email</a></li>
+      </ul>
+      <p class="footer__note">Designed &amp; built by Vishwas Tripathi · <span id="year"></span></p>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

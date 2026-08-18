@@ -1,0 +1,14 @@
+{
+  "name": "developer-portfolio",
+  "version": "1.0.0",
+  "description": "Personal developer portfolio — responsive, animated, and live-deployed.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve .",
+    "lighthouse": "npx lighthouse http://localhost:3000 --output html --output-path ./lighthouse-report.html --view"
+  },
+  "keywords": ["portfolio", "developer", "responsive", "html", "css", "javascript"],
+  "author": "Vishwas Tripathi",
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Build / cache
+dist/
+.cache/
+.vercel/
+.netlify/
+
+# Lighthouse CI output
+.lighthouseci/
+lighthouse-report.html
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Env
+.env
+.env.local
